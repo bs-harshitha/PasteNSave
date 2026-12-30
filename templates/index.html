@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PasteNSave</title>
+  <meta name="description" content="PasteNSave lets you download all kinds of media links—videos, music, clips, and audio—straight to your device in seconds.">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <h1>Paste a link.<br>Keep the file.</h1>
+    <form id="form">
+      <input id="url" type="url" placeholder="https://" aria-label="Video or audio link" required>
+      <fieldset>
+        <legend>Save as</legend>
+        <label><input type="radio" name="type" value="video" checked><span>Video</span></label>
+        <label><input type="radio" name="type" value="audio"><span>MP3 audio</span></label>
+      </fieldset>
+      <button id="button">Download</button>
+    </form>
+    <p id="status" role="status"></p>
+    <p class="desc"><strong>PasteNSave</strong> lets you download all kinds of media links—videos, music, clips, and audio—straight to your device in seconds. Just paste a link, choose Video or MP3, and save.</p>
+    <small>Download only your own content or content you have permission to save.</small>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
