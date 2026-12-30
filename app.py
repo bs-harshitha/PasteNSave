@@ -20,6 +20,23 @@ import yt_dlp
 
 app =Flask(__name__)
 
+MAX_FILESIZE = 100 * 1024 * 1024  # 100 MB
+
+
+def _friendly_error(exc: Exception) -> str:
+    msg = re.sub(r"\x1b\[[0-9;]*m", "", str(exc)).strip().lower()
+    if any(k in msg for k in ("sign in to confirm", "not a bot", "login required", "cookies")):
+        return "This site requires sign-in or blocks cloud servers. Try another public media link, or run PasteNSave locally."
+    if any(k in msg for k in ("private video", "video unavailable", "unavailable")):
+        return "This media is private or unavailable. Make sure the link is public."
+    if "unsupported url" in msg:
+        return "This link is not supported. Please paste a direct media link or a supported public video/audio URL."
+    if any(k in msg for k in ("ffmpeg", "ffprobe")):
+        return "Audio conversion is unavailable on this server right now. Try downloading as Video instead."
+    if any(k in msg for k in ("too large", "no file was downloaded")):
+        return "This file could not be downloaded (it may exceed the 100 MB limit or have no downloadable format)."
+    return "Could not download this link. Please check that the URL is public and supported."
+
 @app.get("/")
 def home():
     return render_template("index.html") # when enter in to the website show index.html page
@@ -35,6 +52,7 @@ def download():
             "outtmpl": str(Path(folder) / "%(title).60s [%(id)s].%(ext)s"),
             "noplaylist": True,
             "no_color": True,
+            "max_filesize": MAX_FILESIZE,
         }
         if data.get("type")=="audio":
             opts["format"]="bestaudio/best"
@@ -54,11 +72,12 @@ def download():
                 if not files:
                     raise RuntimeError("No file was downloaded.")
                 path = files[0]
+            if path.stat().st_size > MAX_FILESIZE:
+                raise RuntimeError("File is too large.")
             content = io.BytesIO(path.read_bytes())# read video into memory
         except Exception as e:
             app.logger.exception("Download failed")
-            msg = re.sub(r"\x1b\[[0-9;]*m", "", str(e)).strip()
-            return jsonify(error=f"Could not download this link: {msg}"), 422
+            return jsonify(error=_friendly_error(e)), 422
     response = send_file(content, as_attachment=True, download_name=path.name)
     response.headers["X-Filename"] = quote(path.name)
     return response
