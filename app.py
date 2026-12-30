@@ -10,6 +10,7 @@ Flask sends it to the browser.
 The temporary folder is deleted."""
 
 import io # help use to with data in memory
+import os
 import re
 import tempfile # creeate temporyary folder 
 from pathlib import Path # use to work with file path
@@ -62,7 +63,7 @@ def download():
     response.headers["X-Filename"] = quote(path.name)
     return response
 if __name__ == "__main__":
-    app.run()
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
 
 
 
