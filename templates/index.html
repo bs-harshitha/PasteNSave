@@ -3,9 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PasteNSave</title>
+  <title>PasteNSave — Online Video &amp; MP3 Audio Link Downloader</title>
   <meta name="description" content="PasteNSave lets you download all kinds of media links—videos, music, clips, and audio—straight to your device in seconds.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://pastensave.onrender.com/">
+  <meta property="og:title" content="PasteNSave — Online Video &amp; MP3 Audio Link Downloader">
+  <meta property="og:description" content="PasteNSave lets you download all kinds of media links—videos, music, clips, and audio—straight to your device in seconds.">
+  <meta property="og:url" content="https://pastensave.onrender.com/">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232438d8'/%3E%3Cpath d='M32 14v24m0 0l-10-10m10 10l10-10M18 46h28' stroke='%23ffd43b' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
   <meta name="google-site-verification" content="zG5CRe7AP4Qq6C9qjOEnbutccaCa5AsBnlrkfswXIhY" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "PasteNSave",
+    "url": "https://pastensave.onrender.com/",
+    "description": "PasteNSave lets you download all kinds of media links—videos, music, clips, and audio—straight to your device in seconds.",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "All"
+  }
+  </script>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
@@ -23,6 +41,27 @@
     <p id="status" role="status"></p>
     <p class="desc"><strong>PasteNSave</strong> lets you download all kinds of media links—videos, music, clips, and audio—straight to your device in seconds. Just paste a link, choose Video or MP3, and save.</p>
     <small>Download only your own content or content you have permission to save.</small>
+    <section class="info" aria-label="About PasteNSave">
+      <h2>How to use PasteNSave</h2>
+      <ol>
+        <li>Copy a public video, clip, or audio link from your browser or app.</li>
+        <li>Paste the URL into the box above and choose <strong>Video</strong> or <strong>MP3 audio</strong>.</li>
+        <li>Click <strong>Download</strong> to save the file directly to your device.</li>
+      </ol>
+
+      <h2>Supported media &amp; formats</h2>
+      <p>PasteNSave is a lightweight web tool built to save public video links, direct media URLs, clips, and audio tracks without requiring an account or extra software. Pick <strong>Video</strong> to keep the original video file or choose <strong>MP3 audio</strong> when you only need the sound track.</p>
+
+      <h2>Frequently asked questions</h2>
+      <dl>
+        <dt>Does PasteNSave store my downloads?</dt>
+        <dd>No. Each download is processed inside a temporary folder on the server and deleted immediately after the file is sent to your browser.</dd>
+        <dt>What file size is supported?</dt>
+        <dd>Public media files up to 100 MB are supported on the web server to keep downloads fast and reliable.</dd>
+        <dt>Why do some links fail?</dt>
+        <dd>Private posts or platforms that require sign-in from cloud servers cannot be fetched directly online. Make sure the link is public and supported.</dd>
+      </dl>
+    </section>
   </main>
   <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>

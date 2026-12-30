@@ -15,7 +15,7 @@ import re
 import tempfile # creeate temporyary folder 
 from pathlib import Path # use to work with file path
 from urllib.parse import quote# used to encode special characterin filename
-from flask import Flask, render_template,request, send_file, jsonify
+from flask import Flask, Response, render_template,request, send_file, jsonify
 import yt_dlp
 
 app =Flask(__name__)
@@ -40,6 +40,29 @@ def _friendly_error(exc: Exception) -> str:
 @app.get("/")
 def home():
     return render_template("index.html") # when enter in to the website show index.html page
+
+@app.get("/robots.txt")
+def robots_txt():
+    body = (
+        "User-agent: *\n"
+        "Allow: /\n"
+        "Sitemap: https://pastensave.onrender.com/sitemap.xml\n"
+    )
+    return Response(body, mimetype="text/plain")
+
+@app.get("/sitemap.xml")
+def sitemap_xml():
+    body = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        "  <url>\n"
+        "    <loc>https://pastensave.onrender.com/</loc>\n"
+        "    <changefreq>weekly</changefreq>\n"
+        "    <priority>1.0</priority>\n"
+        "  </url>\n"
+        "</urlset>\n"
+    )
+    return Response(body, mimetype="application/xml")
 
 @ app.post("/download")
 def download():
